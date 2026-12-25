@@ -18,8 +18,12 @@
   .education-card,
   .contact-grid { grid-template-columns: 1fr; }
 
-  .hero-visual { justify-content: center; }
-  .profile-stage { max-width: 340px; }
+  .hero-visual { justify-content: center; align-self: center; }
+  .hero-intro-zone { padding-bottom: 12px; }
+  .profile-stage { max-width: 410px; }
+  .portrait-bubble { top: -12px; left: 50%; transform: translateX(-50%) translateY(6px) scale(0.95); }
+  .portrait-bubble.is-visible { transform: translateX(-50%) translateY(0) scale(1); }
+  .portrait-bubble::after { display: none; }
 
   .work-row { grid-template-columns: 1fr; gap: 20px; }
   .work-thumb { height: 168px; }

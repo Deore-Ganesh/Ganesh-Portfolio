@@ -28,6 +28,17 @@
   50% { opacity: 0.62; transform: rotate(-18deg) translate3d(18px, 10px, 0); }
 }
 
+@keyframes heroGlowDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.86;
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
 /* ---------- Kinetic Hero Name Characters ---------- */
 @keyframes charRise {
   0% {
@@ -398,6 +409,7 @@
 
   .aurora-orb,
   .cine-shaft,
+  .hero::before,
   .pull-cord-wrap,
   .pull-hint,
   .hero-wave,

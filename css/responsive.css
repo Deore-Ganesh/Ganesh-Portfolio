@@ -3,8 +3,9 @@
    Zero horizontal overflow across desktop, laptop, tablet, and mobile.
    ========================================================================== */
 
-@media (max-width: 1260px) {
-  .nav-link { padding: 6px 8px; font-size: 0.72rem; }
+@media (max-width: 1320px) {
+  .nav-links { gap: 8px; }
+  .nav-link { padding: 8px 13px; font-size: 0.78rem; }
 }
 
 @media (max-width: 1120px) {

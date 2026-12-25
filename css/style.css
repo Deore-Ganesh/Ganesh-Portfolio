@@ -788,14 +788,14 @@ html[data-theme="light"] .portrait-bubble::after {
   overflow: hidden;
   border-radius: 0;
   transition: transform 0.38s var(--ease-out), box-shadow 0.35s ease, border-radius 0.35s ease;
-  /* Zero box edge on top/sides while keeping shoulders & silver laptop prominent */
+  /* Keep full hair sharp while softly dissolving outer box corners */
   mask-image:
-    radial-gradient(ellipse 48% 54% at 50% 58%, #000 48%, rgba(0, 0, 0, 0.85) 64%, rgba(0, 0, 0, 0.28) 82%, transparent 96%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 88%, transparent 100%);
+    radial-gradient(ellipse 48% 58% at 50% 56%, #000 54%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.25) 85%, transparent 98%),
+    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
   mask-composite: intersect;
   -webkit-mask-image:
-    radial-gradient(ellipse 48% 54% at 50% 58%, #000 48%, rgba(0, 0, 0, 0.85) 64%, rgba(0, 0, 0, 0.28) 82%, transparent 96%),
-    linear-gradient(180deg, transparent 0%, #000 18%, #000 88%, transparent 100%);
+    radial-gradient(ellipse 48% 58% at 50% 56%, #000 54%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.25) 85%, transparent 98%),
+    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
   -webkit-mask-composite: source-in;
 }
 

@@ -1,0 +1,33 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local environment / logs
+*.log
+node_modules/
+.env
+.env.local
+
+# Temporary screenshots or scratch outputs
+tmp/
+*.tmp
+
+# Unused local portrait drafts (keep repo fast & lightweight)
+assets/images/portrait-blink.jpg
+assets/images/portrait-exec-blink.jpg
+assets/images/portrait-exec-open.jpg
+assets/images/portrait-final-blink.png
+assets/images/portrait-final-open.png
+assets/images/portrait-open.jpg
+assets/images/portrait-real-blink.png
+assets/images/portrait-real-open.png
+assets/images/portrait-real-v3.png
+assets/images/profile-cutout.png
+assets/images/profile.jpg
+assets/images/real-crop.jpg
+assets/images/real-retouched-locked.jpg

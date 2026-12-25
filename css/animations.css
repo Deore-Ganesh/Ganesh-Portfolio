@@ -1,0 +1,429 @@
+/* ==========================================================================
+   GANESH DEORE PORTFOLIO — BESPOKE CREATIVE ANIMATION SYSTEM
+   Volumetric light, kinetic letters, cursive signature, pull-cord switch,
+   live mini UI demos, magnetic interactions & full reduced-motion support.
+   ========================================================================== */
+
+/* ---------- Atmospheric Cinema Backdrop ---------- */
+@keyframes auroraDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, 3vh, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, -3vh, 0) scale(1.1);
+  }
+}
+
+@keyframes shaftBreathe {
+  0%, 100% { opacity: 0.42; transform: rotate(-18deg) translate3d(0, 0, 0); }
+  50% { opacity: 0.62; transform: rotate(-18deg) translate3d(18px, 10px, 0); }
+}
+
+/* ---------- Kinetic Hero Name Characters ---------- */
+@keyframes charRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 44px, 0) rotate(2deg);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    filter: blur(0);
+  }
+}
+
+.hv-ch {
+  display: inline-block;
+  opacity: 0;
+  animation: charRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(0.06s + var(--i, 0) * 0.042s);
+  transition: transform 240ms cubic-bezier(0.34, 1.56, 0.64, 1), color 200ms ease;
+  cursor: default;
+}
+
+.hv-ch:hover {
+  transform: translateY(-7px) rotate(-2deg) scale(1.06);
+}
+
+.hv-space {
+  display: inline-block;
+  width: 0.28em;
+}
+
+/* Waving Hand Micro-Animation */
+@keyframes waveHand {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10% { transform: rotate(16deg); }
+  20% { transform: rotate(-8deg); }
+  30% { transform: rotate(14deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.hero-wave {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: waveHand 2.6s ease-in-out 0.9s infinite;
+  font-size: 0.62em;
+  vertical-align: middle;
+  margin-left: 0.16em;
+  -webkit-text-fill-color: initial;
+  color: initial;
+}
+
+/* ---------- Creative Calligraphic Signature Write-On ---------- */
+@keyframes sigWriteClip {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.25;
+  }
+  12% { opacity: 1; }
+  100% {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes flourishDraw {
+  from { stroke-dashoffset: 260; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes sigDotPop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.sig-word {
+  clip-path: inset(0 100% 0 0);
+  animation: sigWriteClip 1.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.sig-flourish-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: flourishDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+}
+
+.sig-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: sigDotPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) 2.55s forwards;
+}
+
+/* ---------- Glossy Button Shine Sweep ---------- */
+@keyframes btnShine {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  100% { transform: translateX(260%) skewX(-22deg); }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 44%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.btn-shine:hover::after {
+  animation: btnShine 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Pull-Cord Light Switch Swing ---------- */
+@keyframes cordIdleSway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes cordPullSpring {
+  0% { transform: translateY(0) scaleY(1); }
+  30% { transform: translateY(20px) scaleY(1.18); }
+  55% { transform: translateY(-4px) scaleY(0.95); }
+  78% { transform: translateY(5px) scaleY(1.03); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+.pull-cord-wrap {
+  transform-origin: top center;
+  animation: cordIdleSway 4.8s ease-in-out infinite;
+}
+
+.pull-cord-wrap.is-pulling .pull-cord-inner {
+  animation: cordPullSpring 0.56s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pullHintFade {
+  0%, 100% { opacity: 0.48; transform: translateY(0); }
+  50% { opacity: 0.92; transform: translateY(2px); }
+}
+
+.pull-hint {
+  animation: pullHintFade 2.8s ease-in-out infinite;
+}
+
+/* ---------- Status Pulse & Scroll Cue ---------- */
+@keyframes statusPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes scrollCueBob {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+.scroll-cue-arrow {
+  animation: scrollCueBob 2s ease-in-out infinite;
+}
+
+/* ---------- Speech Bubble Pop ---------- */
+@keyframes bubblePop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.portrait-bubble.is-visible {
+  animation: bubblePop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ---------- Profile Subtle Ring Rotation ---------- */
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Hero Entrance ---------- */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroEnter 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-enter-1 { animation-delay: 0.04s; }
+.hero-enter-2 { animation-delay: 0.16s; }
+.hero-enter-3 { animation-delay: 0.28s; }
+.hero-enter-4 { animation-delay: 0.38s; }
+.hero-enter-5 { animation-delay: 0.48s; }
+.hero-enter-visual { animation-delay: 0.2s; }
+
+/* ---------- Scroll Reveals ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-delay-1 { transition-delay: 0.06s; }
+.reveal-delay-2 { transition-delay: 0.13s; }
+.reveal-delay-3 { transition-delay: 0.2s; }
+.reveal-delay-4 { transition-delay: 0.27s; }
+
+/* ---------- LIVE MINI-DEMO 01: Banking Analytics Dashboard ---------- */
+@keyframes demoBarPulseA {
+  0%, 100% { height: 42%; }
+  50% { height: 78%; }
+}
+@keyframes demoBarPulseB {
+  0%, 100% { height: 76%; }
+  50% { height: 48%; }
+}
+@keyframes demoBarPulseC {
+  0%, 100% { height: 58%; }
+  50% { height: 92%; }
+}
+@keyframes demoTabCycle {
+  0%, 24% { background: rgba(56, 189, 248, 0.28); color: #e0f2fe; border-color: rgba(56, 189, 248, 0.55); }
+  25%, 100% { background: rgba(148, 163, 184, 0.08); color: #94a3b8; border-color: transparent; }
+}
+@keyframes demoLineDraw {
+  0% { stroke-dashoffset: 180; }
+  45%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -180; }
+}
+
+.md-bar-1 { animation: demoBarPulseA 3.2s ease-in-out infinite; }
+.md-bar-2 { animation: demoBarPulseB 2.8s ease-in-out infinite; }
+.md-bar-3 { animation: demoBarPulseC 3.6s ease-in-out infinite; }
+.md-bar-4 { animation: demoBarPulseA 2.6s ease-in-out infinite 0.5s; }
+.md-bar-5 { animation: demoBarPulseB 3.4s ease-in-out infinite 0.3s; }
+.md-bar-6 { animation: demoBarPulseC 3.0s ease-in-out infinite 0.7s; }
+
+.md-tab-1 { animation: demoTabCycle 8s ease-in-out infinite 0s; }
+.md-tab-2 { animation: demoTabCycle 8s ease-in-out infinite 2s; }
+.md-tab-3 { animation: demoTabCycle 8s ease-in-out infinite 4s; }
+.md-tab-4 { animation: demoTabCycle 8s ease-in-out infinite 6s; }
+
+.md-spark-line {
+  stroke-dasharray: 180;
+  animation: demoLineDraw 4.6s ease-in-out infinite;
+}
+
+/* ---------- LIVE MINI-DEMO 02: DrishtiX / FaceAttend Scanner ---------- */
+@keyframes faceScanSweep {
+  0%, 100% { top: 14%; opacity: 0.4; }
+  50% { top: 82%; opacity: 1; }
+}
+
+@keyframes faceDotBlink {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes badgeStatusSwap {
+  0%, 42% { opacity: 1; transform: translateY(0); }
+  48%, 92% { opacity: 0.92; background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+  100% { opacity: 1; }
+}
+
+.fa-scan-line { animation: faceScanSweep 2.6s ease-in-out infinite; }
+.fa-dot { animation: faceDotBlink 1.8s ease-in-out infinite; }
+.fa-dot:nth-child(2) { animation-delay: 0.35s; }
+.fa-dot:nth-child(3) { animation-delay: 0.7s; }
+.fa-status-chip { animation: badgeStatusSwap 3.8s ease-in-out infinite; }
+
+/* ---------- LIVE MINI-DEMO 03: AI Contract Intelligence Lens ---------- */
+@keyframes lensSweep {
+  0%, 100% { transform: translate(0px, 0px); }
+  35% { transform: translate(42px, 14px); }
+  68% { transform: translate(12px, 34px); }
+}
+
+@keyframes clauseHighlight {
+  0%, 28% { background: rgba(139, 92, 246, 0.08); }
+  45%, 78% { background: rgba(245, 158, 11, 0.32); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5); }
+  100% { background: rgba(139, 92, 246, 0.08); }
+}
+
+@keyframes ragFoundPop {
+  0%, 35% { opacity: 0.25; transform: translateY(4px); }
+  48%, 85% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.25; transform: translateY(4px); }
+}
+
+.ci-lens { animation: lensSweep 4.8s ease-in-out infinite; }
+.ci-clause-hl { animation: clauseHighlight 4.8s ease-in-out infinite; }
+.ci-found-pill { animation: ragFoundPop 4.8s ease-in-out infinite; }
+
+/* ---------- LIVE MINI-DEMO 04: CareerConnect Module Hub ---------- */
+@keyframes ccNodePulse {
+  0%, 100% { border-color: rgba(56, 189, 248, 0.22); transform: translateY(0); }
+  50% { border-color: rgba(56, 189, 248, 0.72); transform: translateY(-2px); }
+}
+
+@keyframes ccPacketFlow {
+  0% { left: 10%; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  100% { left: 88%; opacity: 0; }
+}
+
+.cc-mod-1 { animation: ccNodePulse 3.6s ease-in-out infinite 0s; }
+.cc-mod-2 { animation: ccNodePulse 3.6s ease-in-out infinite 1.2s; }
+.cc-mod-3 { animation: ccNodePulse 3.6s ease-in-out infinite 2.4s; }
+.cc-packet { animation: ccPacketFlow 2.8s linear infinite; }
+
+/* ---------- Floating Heart Particles (Footer Easter Egg) ---------- */
+@keyframes heartRise {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.75) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift, 0px)), -74px) scale(1.25) rotate(var(--rot, 18deg));
+  }
+}
+
+.floating-heart {
+  position: fixed;
+  pointer-events: none;
+  z-index: 400;
+  font-size: 16px;
+  animation: heartRise 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---------- Modal & Toast ---------- */
+@keyframes modalIn {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.98); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.modal-overlay.is-open .modal-dialog {
+  animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translate3d(16px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* ---------- Respect Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .aurora-orb,
+  .cine-shaft,
+  .pull-cord-wrap,
+  .pull-hint,
+  .hero-wave,
+  .status-dot,
+  .scroll-cue-arrow,
+  .profile-ring-arc,
+  .md-bar-1, .md-bar-2, .md-bar-3, .md-bar-4, .md-bar-5, .md-bar-6,
+  .md-tab-1, .md-tab-2, .md-tab-3, .md-tab-4, .md-spark-line,
+  .fa-scan-line, .fa-dot, .fa-status-chip,
+  .ci-lens, .ci-clause-hl, .ci-found-pill,
+  .cc-mod-1, .cc-mod-2, .cc-mod-3, .cc-packet {
+    animation: none !important;
+  }
+
+  .hv-ch,
+  .sig-word,
+  .sig-flourish-path,
+  .sig-dot,
+  .hero-enter,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -16,8 +16,8 @@ window.PORTFOLIO_CONFIG = {
     roleLine: "Software Engineering | Data Analytics | Technology Solutions",
     headline: "Building Technology. Solving Problems. Creating Impact.",
     location: "Pune, Maharashtra, India",
-    photoPath: "assets/images/portrait-main.jpg",
-    lookLeftPath: "assets/images/portrait-left.jpg",
+    photoPath: "assets/images/portrait-main-cutout.png",
+    lookLeftPath: "assets/images/portrait-left-cutout.png",
     blinkPath: "",
     photoAvailable: true,
     introduction:

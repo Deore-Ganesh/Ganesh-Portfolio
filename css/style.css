@@ -390,7 +390,13 @@ html[data-theme="light"] .brand-handle {
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .brand-divider {
-  font-family: var(--font-mono); font-size: 1.05rem; color: rgba(125, 211, 252, 0.6); font-weight: 400;
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  color: #7dd3fc;
+  font-weight: 500;
+  display: inline-block;
+  text-shadow: 0 0 8px rgba(125, 211, 252, 0.65);
+  animation: caretBlink 1.05s steps(1, end) infinite;
 }
 
 /* Chunky 3D-Bevelled Keycap Navigation Tabs (Exact Reference Match) */
@@ -784,27 +790,16 @@ html[data-theme="light"] .portrait-bubble::after {
   position: relative;
   width: 100%;
   max-width: 560px;
-  aspect-ratio: 1 / 0.96;
-  overflow: hidden;
-  border-radius: 0;
-  transition: transform 0.38s var(--ease-out), box-shadow 0.35s ease, border-radius 0.35s ease;
-  /* Keep full hair sharp while softly dissolving outer box corners */
-  mask-image:
-    radial-gradient(ellipse 48% 58% at 50% 56%, #000 54%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.25) 85%, transparent 98%),
-    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
-  mask-composite: intersect;
-  -webkit-mask-image:
-    radial-gradient(ellipse 48% 58% at 50% 56%, #000 54%, rgba(0, 0, 0, 0.85) 68%, rgba(0, 0, 0, 0.25) 85%, transparent 98%),
-    linear-gradient(180deg, transparent 0%, #000 6%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
+  aspect-ratio: 1 / 0.98;
+  overflow: visible;
+  background: transparent;
+  transition: transform 0.38s var(--ease-out);
 }
 
 html[data-theme="light"] .portrait-frame {
-  mask-image: none;
-  -webkit-mask-image: none;
-  border-radius: 28px;
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .profile-stage:hover .portrait-frame {
@@ -816,11 +811,10 @@ html[data-theme="light"] .portrait-frame {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
+  object-fit: contain;
   display: none;
   user-select: none;
-  filter: brightness(1.13) contrast(1.06) saturate(1.04);
+  filter: brightness(1.1) contrast(1.05) saturate(1.04) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.28));
 }
 
 .profile-photo.is-loaded { display: block; }

@@ -90,8 +90,48 @@ window.PORTFOLIO_PROJECTS = [
     demoType: "faceattend"
   },
   {
-    id: "banking-analytics",
+    id: "library-management",
     index: "03",
+    category: "java",
+    categoryLabel: "Java & SQL",
+    accentColor: "amber",
+    title: "Library Management System",
+    subtitle: "Console-Based Java Application · JDBC · MySQL · OOP",
+    shortDesc:
+      "Modular Java/JDBC console application with UI, Service, Model, and Database layers, SQL-injection-safe PreparedStatements, and transactional commit/rollback.",
+    overview:
+      "Designed and built a console-based application in Java to handle book search, issuance, returns, and availability tracking using MySQL via JDBC for persistent storage.",
+    problem:
+      "Library record handling requires consistent issuance and return states, protection against malformed or malicious queries, and clean separation between user interaction and SQL persistence.",
+    solution:
+      "Structured the codebase into UI, Service, Model, and Database layers applying OOP principles, parameterized JDBC PreparedStatements for SQL-injection safety, and transactional commit/rollback for consistency.",
+    implementation:
+      "Interactive menu-driven console UI communicating through Service and Model classes down to a JDBC Database layer executing parameterized CRUD queries against MySQL with explicit commit and rollback handling.",
+    contribution:
+      "Designed the layered OOP architecture, implemented PreparedStatement queries and transactional integrity, and built the menu-driven real-time CRUD console workflow.",
+    technologies: ["Java", "JDBC", "MySQL", "OOP", "Layered Architecture"],
+    features: [
+      "Book search, issuance, returns & availability tracking",
+      "Clean UI, Service, Model & Database layered architecture",
+      "Parameterized JDBC queries (PreparedStatement) against SQL injection",
+      "Transactional commit & rollback for data consistency",
+      "Interactive menu-driven console interface for CRUD operations"
+    ],
+    architecture: ["Console UI Layer", "Service Layer", "Model Layer", "JDBC Database Layer", "MySQL"],
+    metrics: [
+      { value: "4 Layers", label: "UI • Service • Model • DB" },
+      { value: "Safe SQL", label: "PreparedStatement Protection" },
+      { value: "ACID", label: "Commit & Rollback Transactions" }
+    ],
+    caveat: "",
+    screenshotPath: "",
+    githubUrl: "https://github.com/Deore-Ganesh/Library_management_system",
+    liveUrl: "",
+    demoType: "careerconnect"
+  },
+  {
+    id: "banking-analytics",
+    index: "04",
     category: "data",
     categoryLabel: "Data Analytics",
     accentColor: "sky",
@@ -129,46 +169,6 @@ window.PORTFOLIO_PROJECTS = [
     githubUrl: "",
     liveUrl: "",
     demoType: "banking"
-  },
-  {
-    id: "library-management",
-    index: "04",
-    category: "java",
-    categoryLabel: "Java & SQL",
-    accentColor: "amber",
-    title: "Library Management System",
-    subtitle: "Console-Based Java Application · JDBC · MySQL · OOP",
-    shortDesc:
-      "Modular Java/JDBC console application with UI, Service, Model, and Database layers, SQL-injection-safe PreparedStatements, and transactional commit/rollback.",
-    overview:
-      "Designed and built a console-based application in Java to handle book search, issuance, returns, and availability tracking using MySQL via JDBC for persistent storage.",
-    problem:
-      "Library record handling requires consistent issuance and return states, protection against malformed or malicious queries, and clean separation between user interaction and SQL persistence.",
-    solution:
-      "Structured the codebase into UI, Service, Model, and Database layers applying OOP principles, parameterized JDBC PreparedStatements for SQL-injection safety, and transactional commit/rollback for consistency.",
-    implementation:
-      "Interactive menu-driven console UI communicating through Service and Model classes down to a JDBC Database layer executing parameterized CRUD queries against MySQL with explicit commit and rollback handling.",
-    contribution:
-      "Designed the layered OOP architecture, implemented PreparedStatement queries and transactional integrity, and built the menu-driven real-time CRUD console workflow.",
-    technologies: ["Java", "JDBC", "MySQL", "OOP", "Layered Architecture"],
-    features: [
-      "Book search, issuance, returns & availability tracking",
-      "Clean UI, Service, Model & Database layered architecture",
-      "Parameterized JDBC queries (PreparedStatement) against SQL injection",
-      "Transactional commit & rollback for data consistency",
-      "Interactive menu-driven console interface for CRUD operations"
-    ],
-    architecture: ["Console UI Layer", "Service Layer", "Model Layer", "JDBC Database Layer", "MySQL"],
-    metrics: [
-      { value: "4 Layers", label: "UI • Service • Model • DB" },
-      { value: "Safe SQL", label: "PreparedStatement Protection" },
-      { value: "ACID", label: "Commit & Rollback Transactions" }
-    ],
-    caveat: "",
-    screenshotPath: "",
-    githubUrl: "https://github.com/Deore-Ganesh/Library_management_system",
-    liveUrl: "",
-    demoType: "careerconnect"
   }
 ];
 

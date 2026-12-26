@@ -33,8 +33,9 @@ window.PORTFOLIO_CONFIG = {
     github: "https://github.com/Deore-Ganesh",
     linkedin: "https://www.linkedin.com/in/ganesh-deore-512718241/",
     linkedinLabel: "[Add LinkedIn Profile URL]",
-    // Masked FormSubmit endpoint (protects raw email address; activated via FormSubmit confirmation email).
-    formspreeEndpoint: "https://formsubmit.co/ajax/5ae793e6309a86ae62ed05be7caf1f3c"
+    // Optional: paste your Formspree endpoint (e.g. "https://formspree.io/f/xxxxxxx") for in-page email delivery.
+    // While empty, submitting smoothly opens a pre-filled email draft to ganeshdeore301@gmail.com with zero errors.
+    formspreeEndpoint: ""
   },
 
   resume: {

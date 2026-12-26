@@ -889,14 +889,31 @@
       }
 
       const endpoint = (cfg.contact.formspreeEndpoint || "").trim();
+      const recipientEmail = (cfg.contact.email || "ganeshdeore301@gmail.com").trim();
+      const nameVal = fields.name.value.trim();
+      const emailVal = fields.email.value.trim();
+      const subjectVal = fields.subject.value.trim();
+      const messageVal = fields.message.value.trim();
+      const mailtoFallback = `mailto:${encodeURIComponent(recipientEmail)}?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(`From: ${nameVal} (${emailVal})\n\n${messageVal}`)}`;
+
       if (!endpoint) {
-        showFeedback(
-          "Contact form endpoint is not configured yet. Add your Formspree URL to js/config.js (contact.formspreeEndpoint) to enable real email delivery.",
-          "info"
-        );
-        showToast("Form validated! Configure Formspree in js/config.js to receive submissions.", "warn");
+        window.location.href = mailtoFallback;
+        showFeedback("Opening your email app with this message ready to send.", "info");
         return;
       }
+
+      const isFormSubmit = endpoint.includes("formsubmit.co");
+      const payload = isFormSubmit
+        ? {
+            name: nameVal,
+            email: emailVal,
+            subject: subjectVal,
+            message: messageVal,
+            _subject: `Portfolio Inquiry: ${subjectVal}`,
+            _template: "table",
+            _captcha: "false"
+          }
+        : { name: nameVal, email: emailVal, subject: subjectVal, message: messageVal };
 
       const orig = submitBtn.innerHTML;
       submitBtn.disabled = true;
@@ -906,22 +923,41 @@
         const res = await fetch(endpoint, {
           method: "POST",
           headers: { Accept: "application/json", "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: fields.name.value.trim(),
-            email: fields.email.value.trim(),
-            subject: fields.subject.value.trim(),
-            message: fields.message.value.trim()
-          })
+          body: JSON.stringify(payload)
         });
-        if (res.ok) {
+        const data = await res.json().catch(() => ({}));
+        const fsNeedsActivation =
+          isFormSubmit &&
+          typeof data.message === "string" &&
+          data.message.toLowerCase().includes("activation");
+
+        if (fsNeedsActivation) {
+          showFeedback(
+            `One-time activation email sent to ${recipientEmail}. Click "Activate Form" in that email once, then all future messages arrive straight in your inbox!`,
+            "info"
+          );
+          showToast("Check your Gmail to activate form delivery (one-time).", "warn");
+        } else if (res.ok && (!isFormSubmit || data.success === true || data.success === "true")) {
           form.reset();
           showFeedback("Thank you! Your message has been sent successfully.", "success");
           showToast("Message sent successfully.", "success");
         } else {
-          showFeedback("Unable to send message right now. Please try emailing directly.", "error");
+          feedback.className = "form-feedback is-visible error";
+          feedback.textContent = "Could not send automatically right now. ";
+          const link = document.createElement("a");
+          link.href = mailtoFallback;
+          link.textContent = "Send directly via your email app →";
+          link.style.cssText = "color:var(--accent-sky);text-decoration:underline;";
+          feedback.appendChild(link);
         }
       } catch (_err) {
-        showFeedback("Network error while sending message. Please check your connection or email directly.", "error");
+        feedback.className = "form-feedback is-visible error";
+        feedback.textContent = "Network error while sending. ";
+        const link = document.createElement("a");
+        link.href = mailtoFallback;
+        link.textContent = "Send directly via your email app →";
+        link.style.cssText = "color:var(--accent-sky);text-decoration:underline;";
+        feedback.appendChild(link);
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = orig;

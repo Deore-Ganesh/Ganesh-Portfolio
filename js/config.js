@@ -33,9 +33,8 @@ window.PORTFOLIO_CONFIG = {
     github: "https://github.com/Deore-Ganesh",
     linkedin: "https://www.linkedin.com/in/ganesh-deore-512718241/",
     linkedinLabel: "[Add LinkedIn Profile URL]",
-    // Free GitHub Pages email delivery straight to ganeshdeore301@gmail.com (click Activate once on the first confirmation email).
-    // You can also replace this with a Formspree endpoint URL anytime.
-    formspreeEndpoint: "https://formsubmit.co/ajax/ganeshdeore301@gmail.com"
+    // Masked FormSubmit endpoint (protects raw email address; activated via FormSubmit confirmation email).
+    formspreeEndpoint: "https://formsubmit.co/ajax/5ae793e6309a86ae62ed05be7caf1f3c"
   },
 
   resume: {
